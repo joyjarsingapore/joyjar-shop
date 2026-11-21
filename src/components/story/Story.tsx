@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { ContactButtons } from "@/components/ui/Contact";
 import { CONTACT } from "@/lib/constants";
 import { ProductPhoto } from "@/components/ui/ProductPhoto";
 import Link from "next/link";
@@ -326,8 +325,7 @@ export function Faq() {
       <div className="wrap faq-inner">
         <div className="section-head">
           <Label zh="问答">FAQ</Label>
-          <p className="section-lede">Something else on your mind? WhatsApp or email us and we&apos;ll get back to you.</p>
-          <ContactButtons message="Hi JoyJar! I have a question: " subject="Question for JoyJar" className="faq-contact" />
+          <p className="section-lede">Something else on your mind? WhatsApp or email us. Our contact details are at the bottom of the page.</p>
         </div>
         <div className="faq-list">
           {FAQ.map((f, i) => (
