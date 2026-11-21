@@ -69,14 +69,14 @@ export async function sendOrderEmail(order: any) {
   if (c.email) {
     const pts = order.memberId && order.pointsEarned ? `<p style="margin:12px 0">✨ You earned <b>${order.pointsEarned} JoyJar Club points</b> with this order.</p>` : "";
     const html = layout(`Thank you, ${esc(first)}! Your order is confirmed 🎉`, `
-      <p style="margin:0 0 6px;font-size:15px;line-height:1.6">We've received your payment and we're getting your jars ready.${date ? ` We'll deliver on <b>${esc(date)}</b> and WhatsApp you before we arrive.` : " We'll WhatsApp you before we arrive."}</p>
+      <p style="margin:0 0 6px;font-size:15px;line-height:1.6">We've received your payment and we're getting your jars ready.${date ? ` We'll deliver on <b>${esc(date)}</b>.` : ""}</p>
       ${box(`<b>Order ${esc(order.num)}</b>${itemsHtml(lines)}<p style="margin:10px 0 0">${totals}</p>`)}
       ${box(`<b>Delivering to</b><br>${addressHtml(c)}${c.note ? `<br><i>Note: ${esc(c.note)}</i>` : ""}`)}
       ${pts}
       <p style="font-size:13px;color:#766c5f;line-height:1.6">${STORAGE}</p>
       ${order.memberId ? button(`${SITE()}/account#orders`, "View my orders") : button(`${SITE()}/club`, "Join the JoyJar Club · 5% off your first order")}`,
       `Order ${order.num} confirmed${date ? ` · delivery ${date}` : ""}`);
-    const text = [`Thank you, ${first}! Your JoyJar order ${order.num} is confirmed.`, date ? `Delivery on ${date}. We'll WhatsApp you before we arrive.` : "We'll WhatsApp you before we arrive.", "", ...lines, "",
+    const text = [`Thank you, ${first}! Your JoyJar order ${order.num} is confirmed.`, date ? `Delivery on ${date}.` : "", "", ...lines, "",
       `Total paid ${money(order.total)}`, "", "Delivering to:", c.name, `${c.addr}${c.unit ? ", " + c.unit : ""}`, `Singapore ${c.postal}`, "", STORAGE].join("\n");
     await sendMail({ to: c.email, subject: `Your JoyJar order ${order.num} is confirmed${date ? ` · delivery ${date}` : ""}`, html, text, replyTo: reply });
   }
@@ -105,12 +105,12 @@ export async function sendStatusEmail(order: any, kind: "ship" | "done") {
   if (kind === "ship") {
     const when = date ? `on <b>${esc(date)}</b>` : "soon";
     const html = layout(`Your jars are packed and on the way 📦`, `
-      <p style="margin:0 0 6px;font-size:15px;line-height:1.6">Hi ${esc(first)}, your order <b>${esc(order.num)}</b> is packed and chilled. We'll deliver it ${when} and WhatsApp you before we arrive.</p>
+      <p style="margin:0 0 6px;font-size:15px;line-height:1.6">Hi ${esc(first)}, your order <b>${esc(order.num)}</b> is packed and chilled. We'll deliver it ${when}.</p>
       ${box(`<b>Delivering to</b><br>${addressHtml(c)}`)}
       ${box(`<b>In your order</b>${itemsHtml(lines)}`)}
       <p style="font-size:13px;color:#766c5f">Not going to be home? Reply to this email or WhatsApp us at <a href="https://wa.me/6589589009" style="color:#2f4a34">+65 8958 9009</a>.</p>`,
       `Order ${order.num} is on the way`);
-    const text = `Hi ${first}, your JoyJar order ${order.num} is packed and on the way. We'll deliver it ${date ? "on " + date : "soon"} and WhatsApp you before we arrive.\n\n${lines.join("\n")}`;
+    const text = `Hi ${first}, your JoyJar order ${order.num} is packed and on the way. We'll deliver it ${date ? "on " + date : "soon"}.\n\n${lines.join("\n")}`;
     await sendMail({ to: c.email, bcc: reply, subject: `Your JoyJar order ${order.num} is on the way${date ? ` · ${date}` : ""}`, html, text, replyTo: reply });
     return true;
   }
