@@ -1632,3 +1632,8 @@ a.prd-card:hover{ border-color:#2f4a34; transform:translateY(-1px); }
 .footer-contact .contact-btns{ justify-content:center; margin:6px 0; }
 .footer-contact .contact-mail{ background:transparent; color:#f6efe2; border-color:rgba(246,239,226,.45); }
 @media (max-width:420px){ .contact-btn{ font-size:13px; padding:8px 13px; } }
+.lbl-region{ white-space:nowrap; }
+.lbl-num{ white-space:nowrap; }
+.lbl-date{ font-weight:800; letter-spacing:.04em; border-bottom:2px solid #000; }
+.lbl-label .lbl-date{ font-size:14pt; padding:0 0 2mm; }
+.lbl-a4 .lbl-date{ font-size:9pt; padding:0 0 .8mm; border-bottom-width:1px; }

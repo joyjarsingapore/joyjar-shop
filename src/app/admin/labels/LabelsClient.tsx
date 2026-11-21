@@ -31,8 +31,9 @@ export function LabelsClient({ orders }: { orders: AdminOrder[] }) {
             <div className="lbl" key={o.num}>
               <div className="lbl-top">
                 <span className="lbl-region">{r ? <>{r.en.toUpperCase()} <small>{r.zh}</small></> : "NO REGION"}</span>
-                <span className="lbl-num">{o.date ? formatDate(o.date) + " · " : ""}{o.num}</span>
+                <span className="lbl-num">{o.num}</span>
               </div>
+              {o.date && <div className="lbl-date">DELIVER {formatDate(o.date).toUpperCase()}</div>}
               <div className="lbl-to">
                 <span className="lbl-k">TO</span>
                 <p className="lbl-name">{o.name}</p>
