@@ -90,3 +90,26 @@
   .fun .fun-hidden{ opacity:1; transform:none; }
   .fun .flav-card:hover .flav-jar > *{ animation:none; }
 }
+
+/* ---------- Bolder type ---------- */
+.fun{ font-weight:500; }
+.fun .hero-title{ font-weight:700; }
+.fun .hero-title em{ font-weight:700; }
+.fun .hero-zh{ font-weight:700; color:var(--ink-hard); }
+.fun .hero-lede{ font-weight:500; color:var(--ink-hard); }
+.fun .hero-meta{ font-weight:600; color:var(--ink-hard); }
+.fun .btn{ font-weight:700; letter-spacing:.04em; }
+.fun .section-title{ font-weight:700; font-size:clamp(34px,5vw,60px); }
+.fun .section-title em{ font-weight:700; color:var(--chili); }
+.fun .section-lede{ font-weight:500; color:var(--ink-hard); }
+.fun .eyebrow,.fun .eyebrow-zh,.fun .eyebrow-en{ font-weight:700; }
+.fun .mq-en{ font-weight:700; }
+.fun .mq-zh{ font-weight:700; }
+.fun .bundle-title{ font-weight:700; }
+.fun .bundle-zh,.fun .bundle-ship{ font-weight:700; }
+.fun .flav-name h3{ font-size:30px; }
+.fun .flav-tag{ font-weight:700; }
+.fun .flav-tag-zh{ font-weight:700; }
+.fun .flav-blurb{ font-weight:500; color:var(--ink-hard); }
+.fun .flavor-cta{ font-weight:700; }
+.fun h3{ font-weight:700; }
