@@ -113,3 +113,51 @@
 .fun .flav-tag-zh{ font-family:var(--zh-fun); font-size:16px; }
 .fun .flavor-cta{ font-weight:700; }
 @media (max-width:880px){ .fun .mq-en{ font-size:20px; } .fun .mq-zh{ font-size:17px; } }
+
+/* ---------- Bold JoyJar palette: each section gets its own colour world ----------
+   milk #f7f0e3 · pandan #0b4a29 · chili #c8340f · yolk #f5b21b · rose #f3a6be · noir #2a1f33 · matcha #a9c46c */
+.fun{ --milk:#f7f0e3; --pandan-deep:#0b4a29; --noir:#2a1f33; --matcha:#a9c46c; --pandan:#0b4a29; background:var(--milk); }
+
+/* Hero + bundles on milk */
+.fun .hero,.fun .bundles,.fun .faq{ background:var(--milk); }
+.fun .hero::before{ opacity:.55; }
+
+/* Flavours: full pandan-green band */
+.fun .flavours{ background:var(--pandan-deep); color:var(--milk); border-block:3px solid var(--ink-hard); }
+.fun .flavours .section-title{ color:var(--milk); }
+.fun .flavours .section-title em{ color:var(--yolk); }
+.fun .flavours .section-head .section-title::after{ filter:none; }
+.fun .flavours .section-lede{ color:#e9e2cf; }
+.fun .flavours .eyebrow-zh{ color:var(--yolk); }
+.fun .flavours .eyebrow-en{ color:#d9ceb0; }
+.fun .flav-card{ background:var(--milk); color:var(--ink-hard); }
+
+/* Kitchen: yolk band, chili squiggle */
+.fun .journey{ background:var(--yolk); border-top:3px solid var(--ink-hard); }
+.fun .journey .section-title em{ color:var(--chili); }
+.fun .journey .section-lede,.fun .journey .eyebrow-en{ color:var(--ink-hard); }
+.fun .journey .eyebrow-zh{ color:var(--chili); }
+.fun .journey .section-head .section-title::after{ filter:hue-rotate(-35deg) saturate(1.6) brightness(.8); }
+.fun .journey .stage-card,.fun .journey .jstep{ border:2.5px solid var(--ink-hard); box-shadow:var(--sticker); border-radius:20px; }
+
+/* Freshness: noir night with rose + yolk */
+.fun .pop{ background:var(--noir); border-block:3px solid var(--ink-hard); }
+.fun .pop .section-title{ color:var(--milk); }
+.fun .pop .section-title em{ color:var(--rose); }
+.fun .pop .eyebrow-zh{ color:var(--rose); }
+.fun .pop .eyebrow-en{ color:var(--yolk); }
+
+/* Why fish maw: matcha */
+.fun .benefits{ background:var(--matcha); border-block:3px solid var(--ink-hard); }
+.fun .benefits .section-title em{ color:var(--pandan-deep); }
+.fun .benefits,.fun .benefits p{ color:var(--ink-hard); }
+
+/* Club: rose */
+.fun .club-teaser{ background:var(--rose); border-block:3px solid var(--ink-hard); }
+.fun .club-teaser .section-title em{ color:var(--chili); }
+.fun .club-teaser p{ color:var(--ink-hard); }
+
+/* Sticker colours follow the palette */
+.fun .fun-dot-sticker{ background:var(--yolk); }
+.fun .hero-title{ color:var(--pandan-deep); }
+.fun .hero-title .fun-blob{ color:var(--pandan-deep); }
