@@ -42,8 +42,8 @@ function HeroVideo() {
     <div className="hero-video">
       <video
         ref={ref}
-        src="/video/joyjar-hero.mp4"
-        poster="/video/joyjar-hero-poster.jpg"
+        src="/video/joyjar-hero-v2.mp4"
+        poster="/video/joyjar-hero-v2-poster.jpg"
         autoPlay
         muted
         loop
