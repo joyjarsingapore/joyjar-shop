@@ -1645,3 +1645,15 @@ a.prd-card:hover{ border-color:#2f4a34; transform:translateY(-1px); }
 .lbl-date{ font-weight:800; letter-spacing:.04em; border-bottom:2px solid #000; }
 .lbl-label .lbl-date{ font-size:14pt; padding:0 0 2mm; }
 .lbl-a4 .lbl-date{ font-size:9pt; padding:0 0 .8mm; border-bottom-width:1px; }
+
+/* PayNow QR (manual, alongside HitPay) */
+.paynow-qr{ margin-top:16px; border:1px solid var(--hair); border-radius:14px; background:var(--paper); }
+.paynow-qr summary{ cursor:pointer; padding:14px 16px; min-height:44px; font-weight:600; font-size:15px; list-style:none; display:flex; justify-content:space-between; align-items:center; gap:12px; }
+.paynow-qr summary::-webkit-details-marker{ display:none; }
+.paynow-qr summary::after{ content:"+"; color:var(--cinnabar); font-size:22px; line-height:1; }
+.paynow-qr[open] summary::after{ content:"–"; }
+.paynow-qr-body{ display:flex; gap:18px; align-items:flex-start; padding:0 16px 16px; flex-wrap:wrap; }
+.paynow-qr-body img{ width:180px; height:auto; border-radius:10px; border:1px solid var(--hair); background:#fff; flex:none; }
+.paynow-qr-body div{ flex:1 1 220px; min-width:0; }
+.paynow-qr-body p{ margin:0 0 8px; font-size:14.5px; line-height:1.5; }
+.paynow-qr-zh{ color:var(--ink-soft); font-family:var(--font-zh); font-size:13.5px !important; }

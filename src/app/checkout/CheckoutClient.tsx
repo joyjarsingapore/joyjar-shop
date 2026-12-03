@@ -157,6 +157,19 @@ export function CheckoutClient({ products, bundles, deliveryConfig, member }: an
         <p style={{marginBottom: "8px", fontSize: "0.95rem"}}>You will be safely redirected to HitPay to complete your {pay === "paynow" ? "PayNow" : "Credit Card"} payment.</p>
         <p style={{color: "var(--fg-muted)", fontSize: "0.85rem"}}>UEN · 小胶傲 JoyJar · 53532057D</p>
       </div>
+      {pay === "paynow" && (
+        <details className="paynow-qr">
+          <summary data-nofish="1">Prefer to scan our PayNow QR? · 扫码付款</summary>
+          <div className="paynow-qr-body">
+            <img src="/payment/paynow-qr.jpg" alt="JoyJar PayNow QR code" width={220} height={231} loading="lazy" />
+            <div>
+              <p><strong>Scan with your banking app</strong> and pay the total shown in your order summary.</p>
+              <p>Then WhatsApp the payment screenshot, your name and delivery date to <strong>+65 8958 9009</strong> so we can confirm your order.</p>
+              <p className="paynow-qr-zh">用银行App扫码支付订单总额，然后把付款截图、姓名和配送日期WhatsApp给我们确认订单。</p>
+            </div>
+          </div>
+        </details>
+      )}
     </div>
   );
 
