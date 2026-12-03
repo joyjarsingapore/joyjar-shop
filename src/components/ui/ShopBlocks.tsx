@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Label, Btn, Wave } from "./components";
 import { WellnessGiftBox } from "./GiftBox3D";
 import { JingleInline } from "./Jingle";
+import { Burst, Squiggle } from "./Fun";
 import { BENEFITS, DISCLAIMER, DISCLAIMER_ZH } from "@/lib/constants";
 
 export function priceStr(n: number) {
@@ -53,6 +54,10 @@ function HeroVideo() {
         onPlay={() => setPaused(false)}
         onPause={() => setPaused(true)}
       />
+      <div className="hero-stickers" aria-hidden="true">
+        <Burst>Pop!<small>film it · $5 off</small></Burst>
+        <span className="fun-dot-sticker"><span><b>Gold</b>spoon in every order</span></span>
+      </div>
       <button
         type="button"
         className="hero-video-toggle"
@@ -78,7 +83,7 @@ export function Hero({ heroLayout = "split", bundles, deliveryConfig }: any) {
         <div className="hero-copy">
           <Label zh="鲜炖花胶 · 新加坡制作">Fresh fish maw, in a jar</Label>
           <h1 className="hero-title">
-            Joy to <em>the World!</em>
+            <span className="fun-blob">Joy to</span> <em>the World!<Squiggle /></em>
           </h1>
           <p className="hero-zh">一罐花胶，满满胶傲</p>
           <JingleInline />

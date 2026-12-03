@@ -3,6 +3,7 @@ import { prisma } from "@/lib/db";
 import { Header, Footer } from "@/components/layout/Shared";
 import { Hero, BundleCard, Benefits } from "@/components/ui/ShopBlocks";
 import { Wave, Label } from "@/components/ui/components";
+import { FunLayer } from "@/components/ui/Fun";
 import { Marquee, FlavourShowcase, Journey, PopSection, ClubTeaser, Faq } from "@/components/story/Story";
 
 export const revalidate = 3600; // Cache for 1 hour
@@ -13,7 +14,8 @@ export default async function ShopScreen() {
   const deliveryConfig = await prisma.deliveryConfig.findUnique({ where: { id: 1 } });
 
   return (
-    <div className="screen shop-screen">
+    <div className="screen shop-screen fun">
+      <FunLayer />
       <Header />
       <Hero heroLayout="split" bundles={bundles} deliveryConfig={deliveryConfig} />
       <Marquee />

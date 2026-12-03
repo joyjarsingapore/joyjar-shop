@@ -1,0 +1,92 @@
+/* JoyJar "Pop" layer — bold, playful extras on the homepage.
+   Scoped to .fun so the rest of the site is untouched. */
+.fun{
+  --chili:#c8340f; --yolk:#f5b21b; --pandan:#2f4a34; --rose:#f3a6be; --ink-hard:#2c2823;
+  --sticker:4px 4px 0 var(--ink-hard); --sticker-lg:7px 7px 0 var(--ink-hard);
+  --blob:"Bagel Fat One","Hanken Grotesk",system-ui,sans-serif;
+}
+
+/* ---------- Hero ---------- */
+.fun .hero{ position:relative; }
+.fun .hero::before{ content:""; position:absolute; width:min(46vw,520px); aspect-ratio:1; right:-6vw; top:6%; border-radius:50%; background:var(--yolk); opacity:.22; z-index:0; }
+.fun .hero-inner{ position:relative; z-index:1; }
+.fun .hero-title{ font-size:clamp(46px,7vw,92px); }
+.fun .hero-title .fun-blob{ font-family:var(--blob); font-weight:400; font-style:normal; color:var(--pandan); letter-spacing:-.01em; display:inline-block; transform:rotate(-2deg); }
+.fun .hero-title em{ position:relative; white-space:nowrap; }
+.fun .hero-title em .fun-squiggle{ position:absolute; left:0; right:0; bottom:-.12em; width:100%; height:.22em; color:var(--yolk); }
+.fun .hero-video{ border:3px solid var(--ink-hard); box-shadow:var(--sticker-lg); overflow:visible; }
+.fun .hero-video video{ border-radius:21px; }
+.fun .hero-stickers{ position:absolute; inset:0; pointer-events:none; }
+.fun .hero-stickers .fun-burst{ position:absolute; top:-26px; left:-30px; width:118px; transform:rotate(-12deg); animation:fun-wobble 3.2s ease-in-out infinite; }
+.fun .fun-dot-sticker{ position:absolute; right:-22px; top:38%; width:104px; height:104px; border-radius:50%; background:var(--yolk); color:var(--ink-hard); border:3px solid var(--ink-hard); box-shadow:var(--sticker); display:grid; place-items:center; text-align:center; font-weight:700; font-size:12.5px; line-height:1.15; padding:10px; transform:rotate(9deg); animation:fun-wobble 3.8s ease-in-out infinite reverse; }
+.fun .fun-dot-sticker b{ display:block; font-family:var(--blob); font-weight:400; font-size:19px; }
+
+/* ---------- Buttons: printed-sticker feel ---------- */
+.fun .btn{ border:2px solid var(--ink-hard); box-shadow:var(--sticker); transition:transform .12s, box-shadow .12s; }
+.fun .btn-primary{ background:var(--chili); }
+.fun .btn-primary:hover,.fun .btn-ghost:hover{ transform:translate(-2px,-2px); box-shadow:6px 6px 0 var(--ink-hard); }
+.fun .btn:active{ transform:translate(3px,3px); box-shadow:1px 1px 0 var(--ink-hard); }
+.fun .btn-ghost{ background:#fffaf0; color:var(--ink-hard); border-color:var(--ink-hard); }
+.fun .btn-ghost:hover{ color:var(--ink-hard); border-color:var(--ink-hard); }
+
+/* ---------- Marquee: loud chili band ---------- */
+.fun .marquee{ background:var(--chili); border:0; border-block:3px solid var(--ink-hard); transform:rotate(-1.2deg); margin:18px -12px; padding:16px 0; }
+.fun .mq-en{ color:#fdf1dc; font-size:26px; }
+.fun .mq-zh{ color:var(--yolk); }
+.fun .mq-dot{ color:var(--yolk); font-size:16px; }
+
+/* ---------- Section titles get a yolk squiggle ---------- */
+.fun .section-head .section-title{ position:relative; display:inline-block; }
+.fun .section-head .section-title::after{ content:""; display:block; height:12px; margin:10px auto 0; width:min(160px,60%);
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 14'%3E%3Cpath d='M2 8 Q 12 1 22 8 T 42 8 T 62 8 T 82 8 T 102 8 T 122 8 T 142 8 T 158 8' fill='none' stroke='%23f5b21b' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat; }
+.fun .section-head:not(.center) .section-title::after{ margin-left:0; }
+
+/* ---------- Bundle cards ---------- */
+.fun .bundle-card{ border:2.5px solid var(--ink-hard); box-shadow:var(--sticker-lg); border-radius:24px; }
+.fun .bundle-card:hover{ transform:translate(-3px,-3px) rotate(-.6deg); box-shadow:10px 10px 0 var(--ink-hard); }
+.fun .bundle-card.is-featured{ background:#fff6e0; box-shadow:var(--sticker-lg); }
+.fun .bundle-card .ribbon{ background:var(--chili); color:#fdf1dc; border:2px solid var(--ink-hard); box-shadow:var(--sticker); transform:rotate(-4deg); }
+.fun .bundle-amt{ font-family:var(--blob); font-weight:400; color:var(--chili); }
+
+/* ---------- Flavour cards: each owns its colour, jars wobble ---------- */
+.fun .flav-card{ border:2.5px solid var(--ink-hard); box-shadow:var(--sticker); border-radius:24px; }
+.fun .flav-card:hover{ transform:translate(-3px,-3px); box-shadow:8px 8px 0 var(--ink-hard); }
+.fun .flav-jar{ background:var(--flav-soft); border-bottom:2.5px solid var(--ink-hard); }
+.fun .flav-card:hover .flav-jar > *,.fun .flav-jar:focus-visible > *{ animation:fun-jelly .7s ease; }
+.fun .flav-name h3{ font-family:var(--blob); font-weight:400; color:var(--flav-ink); }
+.fun .flav-pandan{ --flav-soft:#cfe5bd; }
+.fun .flav-noir{ --flav-soft:#d8cde3; }
+.fun .flav-calm{ --flav-soft:#e3eac4; }
+.fun .flav-rose{ --flav-soft:#f8cdd8; }
+
+/* ---------- Scroll pop-in ---------- */
+.fun .fun-hidden{ opacity:0; transform:translateY(26px) scale(.97); }
+.fun .fun-hidden.fun-in{ opacity:1; transform:none; transition:opacity .5s ease, transform .55s cubic-bezier(.2,1.4,.4,1); }
+
+/* ---------- Confetti ---------- */
+.fun-confetti{ position:fixed; z-index:9999; width:9px; height:9px; border-radius:2px; pointer-events:none; transform:translate(-50%,-50%); animation:fun-confetti .7s cubic-bezier(.15,.8,.3,1) forwards; }
+@keyframes fun-confetti{ to{ transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--rot)); opacity:0; } }
+
+/* ---------- Sticker parts ---------- */
+.fun-burst{ display:inline-grid; place-items:center; aspect-ratio:1; }
+.fun-burst > svg{ grid-area:1/1; width:100%; height:100%; filter:drop-shadow(3px 3px 0 #2c2823); }
+.fun-burst-text{ grid-area:1/1; text-align:center; font-family:"Bagel Fat One",system-ui,sans-serif; font-size:22px; line-height:.95; }
+.fun-burst-text small{ display:block; font-family:"Hanken Grotesk",sans-serif; font-weight:700; font-size:11px; letter-spacing:.02em; margin-top:3px; }
+.fun-squiggle{ display:block; }
+
+@keyframes fun-wobble{ 0%,100%{ rotate:0deg; } 50%{ rotate:4deg; } }
+@keyframes fun-jelly{ 0%{transform:scale(1,1)} 30%{transform:scale(1.12,.88)} 50%{transform:scale(.92,1.08)} 70%{transform:scale(1.04,.96)} 100%{transform:scale(1,1)} }
+
+@media (max-width:880px){
+  .fun .hero::before{ width:80vw; right:-30vw; top:0; }
+  .fun .hero-stickers .fun-burst{ width:92px; left:-8px; top:-18px; }
+  .fun .fun-dot-sticker{ width:86px; height:86px; right:-6px; font-size:11px; }
+  .fun .fun-dot-sticker b{ font-size:16px; }
+  .fun .marquee{ margin:12px -8px; }
+  .fun .mq-en{ font-size:21px; }
+}
+@media (prefers-reduced-motion: reduce){
+  .fun .hero-stickers .fun-burst,.fun .fun-dot-sticker{ animation:none; }
+  .fun .fun-hidden{ opacity:1; transform:none; }
+  .fun .flav-card:hover .flav-jar > *{ animation:none; }
+}
