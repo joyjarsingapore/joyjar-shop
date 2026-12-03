@@ -1657,3 +1657,22 @@ a.prd-card:hover{ border-color:#2f4a34; transform:translateY(-1px); }
 .paynow-qr-body div{ flex:1 1 220px; min-width:0; }
 .paynow-qr-body p{ margin:0 0 8px; font-size:14.5px; line-height:1.5; }
 .paynow-qr-zh{ color:var(--ink-soft); font-family:var(--font-zh); font-size:13.5px !important; }
+
+/* ---------- 3D kitchen carousel ---------- */
+.k3d{ --k3d-w:260px; --k3d-r:calc(var(--k3d-w) * 1.06); position:relative; height:calc(var(--k3d-w) * .95 + 70px); perspective:1100px; perspective-origin:50% 35%; touch-action:pan-y; user-select:none; -webkit-user-select:none; cursor:grab; margin-bottom:14px; }
+.k3d:active{ cursor:grabbing; }
+.k3d-ring{ position:absolute; left:50%; top:10px; width:var(--k3d-w); height:calc(var(--k3d-w) * .95); margin-left:calc(var(--k3d-w) / -2); transform-style:preserve-3d; transition:transform .7s cubic-bezier(.2,.9,.25,1.15); }
+.k3d-face{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:stretch; gap:6px; padding:12px 12px 14px; border-radius:22px; background:#fbf6ea; border:2.5px solid #2c2823; box-shadow:5px 5px 0 #2c2823; backface-visibility:hidden; -webkit-backface-visibility:hidden; font:inherit; color:#2c2823; text-align:left; cursor:pointer; opacity:.55; filter:saturate(.7); transition:opacity .4s, filter .4s; }
+.k3d-face.is-on{ opacity:1; filter:none; }
+.k3d-face:focus-visible{ outline:3px solid #c8340f; outline-offset:4px; }
+.k3d-num{ font-family:"Bagel Fat One",var(--font-body); font-size:22px; color:#c8340f; line-height:1; }
+.k3d-svg{ width:100%; height:auto; aspect-ratio:4/3; border-radius:14px; background:#fff; pointer-events:none; }
+.k3d-label{ font-weight:700; font-size:16px; }
+.k3d-label em{ font-style:normal; font-family:var(--font-zh); color:#766c5f; font-weight:500; margin-left:4px; }
+.k3d-floor{ position:absolute; left:50%; bottom:28px; width:calc(var(--k3d-w) * 1.6); height:36px; transform:translateX(-50%); border-radius:50%; background:radial-gradient(ellipse at center, rgba(44,40,35,.28), transparent 70%); pointer-events:none; }
+.k3d-hint{ position:absolute; left:0; right:0; bottom:0; margin:0; text-align:center; font-size:13px; font-weight:700; letter-spacing:.04em; color:#2c2823; opacity:.75; }
+.stage-card-mini{ padding:14px 18px; display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+.stage-card-mini .stage-step,.stage-card-mini .stage-time{ position:static; }
+.stage-card-mini .stage-progress{ position:static; flex:1 1 100%; }
+@media (max-width:880px){ .k3d{ --k3d-w:min(210px,56vw); perspective:800px; } .journey{ overflow:hidden; } .k3d-label{ font-size:14px; } }
+@media (prefers-reduced-motion: reduce){ .k3d-ring{ transition:none; } }

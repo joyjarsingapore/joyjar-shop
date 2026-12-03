@@ -90,7 +90,6 @@ export function Journey() {
   }, [active, playing, inView, cycle]);
 
   const go = (i: number) => { setActive(i); setCycle((c) => c + 1); };
-  const Scene = SCENES[active];
   const s = PROCESS[active];
   const running = playing && inView;
 
@@ -105,12 +104,10 @@ export function Journey() {
 
         <div className="journey-grid">
           <div className="journey-stage">
-            <div className="stage-card">
+            <Kitchen3D active={active} onPick={go} />
+            <div className="stage-card stage-card-mini">
               <span className="stage-step">{String(active + 1).padStart(2, "0")} / {String(PROCESS.length).padStart(2, "0")}</span>
               <span className="stage-time">{s.time}</span>
-              <svg viewBox="0 0 400 300" className="stage-svg" key={active} role="img" aria-label={s.en}>
-                <Scene />
-              </svg>
               <div className="stage-progress">
                 <span key={`${active}-${cycle}`} className={running ? "is-running" : ""} style={{ animationDuration: `${STEP_MS}ms` }} />
               </div>
@@ -144,6 +141,75 @@ export function Journey() {
         </div>
       </div>
     </section>
+  );
+}
+
+
+/* ---------------- 3D kitchen carousel ---------------- */
+function Kitchen3D({ active, onPick }: { active: number; onPick: (i: number) => void }) {
+  const n = PROCESS.length;
+  const step = 360 / n;
+  const [rot, setRot] = useState(0);          // cumulative ring rotation (deg)
+  const [drag, setDrag] = useState(0);        // live drag offset (deg)
+  const [tilt, setTilt] = useState(-8);       // gentle look-down tilt
+  const last = useRef(active);
+  const start = useRef<{ x: number; y: number; id: number } | null>(null);
+  const moved = useRef(false);
+  const [dragging, setDragging] = useState(false);
+
+  // follow the active step the shortest way round
+  useEffect(() => {
+    let d = active - last.current;
+    if (d > n / 2) d -= n;
+    if (d < -n / 2) d += n;
+    setRot((r) => r - d * step);
+    last.current = active;
+  }, [active, n, step]);
+
+  const onDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    start.current = { x: e.clientX, y: e.clientY, id: e.pointerId };
+    moved.current = false;
+    setDragging(true);
+  };
+  const onMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const box = e.currentTarget.getBoundingClientRect();
+    const ny = (e.clientY - box.top) / box.height - 0.5;
+    setTilt(-8 - ny * 10);
+    if (!start.current) return;
+    const dx = e.clientX - start.current.x;
+    if (Math.abs(dx) > 6) moved.current = true;
+    setDrag(dx * 0.35);
+  };
+  const onUp = () => {
+    if (!start.current) return;
+    const amount = drag;
+    start.current = null;
+    setDragging(false);
+    setDrag(0);
+    const k = Math.round(amount / step);
+    if (k !== 0) onPick(((active - k) % n + n) % n);
+  };
+
+  return (
+    <div className="k3d" onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}
+      onPointerLeave={() => { setTilt(-8); onUp(); }} data-nofish="1">
+      <div className="k3d-ring" style={{ transform: `rotateX(${tilt}deg) rotateY(${rot + drag}deg)`, transition: dragging ? "none" : undefined }}>
+        {PROCESS.map((p, i) => {
+          const Scene = SCENES[i];
+          return (
+            <button key={p.id} type="button" className={`k3d-face ${i === active ? "is-on" : ""}`}
+              style={{ transform: `rotateY(${i * step}deg) translateZ(var(--k3d-r))` }}
+              onClick={() => { if (!moved.current) onPick(i); }} aria-label={`Step ${i + 1}: ${p.en}`} tabIndex={i === active ? 0 : -1}>
+              <span className="k3d-num">{String(i + 1).padStart(2, "0")}</span>
+              <svg viewBox="0 0 400 300" className="k3d-svg" aria-hidden="true"><Scene /></svg>
+              <span className="k3d-label">{p.en} <em>{p.zh}</em></span>
+            </button>
+          );
+        })}
+      </div>
+      <div className="k3d-floor" aria-hidden="true" />
+      <p className="k3d-hint">Drag to spin the kitchen · 拖动旋转</p>
+    </div>
   );
 }
 
