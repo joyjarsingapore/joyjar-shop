@@ -4,13 +4,69 @@ import React from "react";
 import { ProductPhoto, photoUrl } from "./ProductPhoto";
 import Link from "next/link";
 import { Label, Btn, Wave } from "./components";
-import { Jar } from "./Jars";
 import { WellnessGiftBox } from "./GiftBox3D";
 import { JingleInline } from "./Jingle";
 import { BENEFITS, DISCLAIMER, DISCLAIMER_ZH } from "@/lib/constants";
 
 export function priceStr(n: number) {
   return "$" + (Number.isInteger(n) ? n : Number(n).toFixed(2));
+}
+
+function HeroVideo() {
+  const ref = React.useRef<HTMLVideoElement>(null);
+  const [paused, setPaused] = React.useState(false);
+
+  React.useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) {
+      v.pause();
+      setPaused(true);
+      return;
+    }
+    v.play()?.catch(() => setPaused(true));
+  }, []);
+
+  const toggle = () => {
+    const v = ref.current;
+    if (!v) return;
+    if (v.paused) {
+      v.play()?.catch(() => {});
+    } else {
+      v.pause();
+    }
+  };
+
+  return (
+    <div className="hero-video">
+      <video
+        ref={ref}
+        src="/video/joyjar-hero.mp4"
+        poster="/video/joyjar-hero-poster.jpg"
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        aria-label="A woman savouring a spoonful of JoyJar fish maw pudding, jar in hand"
+        onPlay={() => setPaused(false)}
+        onPause={() => setPaused(true)}
+      />
+      <button
+        type="button"
+        className="hero-video-toggle"
+        onClick={toggle}
+        aria-label={paused ? "Play video" : "Pause video"}
+      >
+        {paused ? (
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2l10 6-10 6z" /></svg>
+        ) : (
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1" /><rect x="9.5" y="2" width="3.5" height="12" rx="1" /></svg>
+        )}
+      </button>
+    </div>
+  );
 }
 
 export function Hero({ heroLayout = "split", bundles, deliveryConfig }: any) {
@@ -46,10 +102,8 @@ export function Hero({ heroLayout = "split", bundles, deliveryConfig }: any) {
             <span>Free delivery over {priceStr(deliveryConfig?.freeThreshold || 50)}</span>
           </div>
         </div>
-        <div className="hero-art">
-          <div className="hero-halo" />
-          <Jar tone="pandan" size={1.15} floating label="小胶傲" labelEn="PANDAN" />
-          <Jar tone="rose" size={0.82} floating label="小胶傲" labelEn="ROSE" />
+        <div className="hero-art hero-art-video">
+          <HeroVideo />
         </div>
       </div>
     </section>
