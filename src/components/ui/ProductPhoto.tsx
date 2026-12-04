@@ -7,7 +7,7 @@ export const photoUrl = (p: { id: string; imageVer?: number }) => `/api/product-
 const FLAVOUR_PHOTOS: Record<string, string> = {
   pandan: "/flavours/pandan-v3.jpg",
   noir: "/flavours/noir-v3.jpg",
-  calm: "/flavours/calm-v3.jpg",
+  calm: "/flavours/calm-v4.jpg",
   rose: "/flavours/rose-v3.jpg",
 };
 
