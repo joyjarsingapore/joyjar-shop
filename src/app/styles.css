@@ -1705,3 +1705,6 @@ a.prd-card:hover{ border-color:#2f4a34; transform:translateY(-1px); }
   .kworld-card p.kworld-zh{ display:none; }
   .kworld-help{ font-size:12px; }
 }
+.pdp-jar-photo{ width:min(100%,480px); border-radius:28px; animation:pdpJarIn .45s ease both; }
+@keyframes pdpJarIn{ from{ opacity:0; transform:scale(.97); } to{ opacity:1; transform:none; } }
+@media (prefers-reduced-motion: reduce){ .pdp-jar-photo{ animation:none; } }

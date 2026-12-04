@@ -2,6 +2,14 @@
 
 import React, { useState, useEffect } from "react";
 import { photoUrl } from "@/components/ui/ProductPhoto";
+
+// Close-up jar photos per flavour (cropped from the official product shots)
+const JAR_PHOTOS: Record<string, string> = {
+  pandan: "/flavours/pandan-jar.jpg",
+  noir: "/flavours/noir-jar.jpg",
+  calm: "/flavours/calm-jar.jpg",
+  rose: "/flavours/rose-jar.jpg",
+};
 import { useRouter } from "next/navigation";
 import { Header, Footer } from "@/components/layout/Shared";
 import { Label, Btn, QtyStepper } from "@/components/ui/components";
@@ -98,9 +106,11 @@ export function ProductClient({ initialProduct, initialBundle, products, bundles
             {packMode === "single" ?
               <React.Fragment>
                 <div className="hero-halo" />
-                {live.imageVer > 0
-                  ? <img className="pdp-photo" src={photoUrl(live)} alt={`${live.flavorEn} fish maw dessert`} />
-                  : <Jar tone={live.tone} size={1.4} floating label="小胶傲" labelEn={live.cap} />}
+                {JAR_PHOTOS[live.tone]
+                  ? <img className="pdp-photo pdp-jar-photo" key={live.tone} src={JAR_PHOTOS[live.tone]} alt={`${live.flavorEn} fish maw collagen pudding jar`} />
+                  : live.imageVer > 0
+                    ? <img className="pdp-photo" src={photoUrl(live)} alt={`${live.flavorEn} fish maw dessert`} />
+                    : <Jar tone={live.tone} size={1.4} floating label="小胶傲" labelEn={live.cap} />}
               </React.Fragment> :
               (boxB.imageVer > 0 && mixTotal === 0
                 ? <img className="pdp-photo" src={photoUrl(boxB)} alt={`${boxB.title || "Box of Six"}`} />
