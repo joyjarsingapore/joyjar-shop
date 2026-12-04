@@ -6,10 +6,10 @@ import { photoUrl } from "@/components/ui/ProductPhoto";
 
 // Close-up jar photos per flavour (cropped from the official product shots)
 const JAR_PHOTOS: Record<string, string> = {
-  pandan: "/flavours/pandan-jar.jpg",
-  noir: "/flavours/noir-jar.jpg",
+  pandan: "/flavours/pandan-jar-v2.jpg",
+  noir: "/flavours/noir-jar-v2.jpg",
   calm: "/flavours/calm-jar-v2.jpg",
-  rose: "/flavours/rose-jar.jpg",
+  rose: "/flavours/rose-jar-v2.jpg",
 };
 import { useRouter } from "next/navigation";
 import { Header, Footer } from "@/components/layout/Shared";
