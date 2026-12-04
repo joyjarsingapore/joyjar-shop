@@ -176,3 +176,6 @@
 /* Flavour cards: full-bleed 4:5 product photos */
 .fun .flav-jar{ padding:0; }
 .fun .flav-jar .product-photo{ aspect-ratio:4/5; max-height:none; width:100%; border-radius:0; }
+.fun .fun-dot-sticker{ width:112px; height:112px; font-size:12px; }
+.fun .fun-dot-sticker small{ display:block; margin-top:2px; font-size:11px; font-weight:800; }
+@media (max-width:640px){ .fun .fun-dot-sticker{ width:94px; height:94px; font-size:10.5px; padding:8px; } .fun .fun-dot-sticker b{ font-size:15px; } }

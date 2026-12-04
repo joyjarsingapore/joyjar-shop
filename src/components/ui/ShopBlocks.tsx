@@ -56,7 +56,7 @@ function HeroVideo() {
       />
       <div className="hero-stickers" aria-hidden="true">
         <Burst>Pop!<small>film it · $5 off</small></Burst>
-        <span className="fun-dot-sticker"><span><b>Gold</b>spoon in every order</span></span>
+        <span className="fun-dot-sticker"><span><b>Gold</b>spoon free with Box of 6<small>$68</small></span></span>
       </div>
       <button
         type="button"
