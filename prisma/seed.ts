@@ -35,7 +35,7 @@ const DEFAULT_PRODUCTS = [
     name: "Calm Fish Maw", nameZh: "清心花胶",
     flavorEn: "Calm", flavorZh: "清心",
     tagline: "Keep calm and scoop on.", taglineZh: "清心一口，烦恼退退退",
-    blurb: "Fish maw with oat groats, longan and red dates in a gentle matcha almond milk, lightly sweetened with rock sugar.",
+    blurb: "Fish maw with oat groats, longan and red dates in a gentle mocha almond milk, lightly sweetened with rock sugar.",
     blurbZh: "花胶配燕麦粒、桂圆与红枣，融入清新抹茶杏仁奶，冰糖淡甜。",
     ingredients: "Milk, Fish Maw, Matcha and Almond Powder, Oat Groats, Dried Longan, Red Dates, and Rock Sugar",
     ingredientsZh: "牛奶、花胶、抹茶杏仁粉、燕麦粒、桂圆干、红枣、冰糖",

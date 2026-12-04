@@ -75,7 +75,7 @@ export const PROCESS = [
     text:"Maw and ingredients go into a stewing pot that sits inside a pot of water. Slow, gentle heat for a full hour.",
     textZh:"花胶与配料放入炖盅，隔水小火慢炖整整一小时。" },
   { id:"finish", cn:"收", zh:"收尾",     en:"Finish",           time:"10–15 min",
-    text:"Milk, pandan, matcha, rose or sesame goes in last with the sugar of your choice. Lid on, one final stew.",
+    text:"Milk, pandan, mocha, rose or sesame goes in last with the sugar of your choice. Lid on, one final stew.",
     textZh:"最后加入牛奶与风味，再按你的糖度调味，盖上盖子再炖一会。" },
   { id:"seal",   cn:"封", zh:"热灌装",   en:"Hot-fill & seal",  time:"Peak heat",
     text:"Filled while piping hot and vacuum sealed. As it cools, the lid button sucks down. No preservatives needed.",
