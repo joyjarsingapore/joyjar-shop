@@ -160,10 +160,10 @@ function Jar({ fill, color, lidDown, lidRot }: { fill: number; color: string; li
       <rect x="10" y={126 - 92 * fill} width="80" height="100" fill={color} clipPath={`url(#j${id})`} style={{ transition: "y 1.6s ease-out" }} />
       <rect x="10" y={126 - 92 * fill} width="80" height="5" fill="#fff" opacity=".35" clipPath={`url(#j${id})`} style={{ transition: "y 1.6s ease-out" }} />
       <path d="M26 44v66" stroke="#fff" strokeWidth="5" opacity=".5" strokeLinecap="round" />
-      <g className="kg-lid" style={{ transform: `translateY(${lidDown ? 0 : -46}px) rotate(${lidRot || 0}deg)`, transformOrigin: "50px 28px" }}>
-        <rect x="14" y="18" width="72" height="18" rx="5" fill="#d9a63c" stroke="#a87a1e" strokeWidth="2" />
-        {Array.from({ length: 9 }).map((_, i) => <line key={i} x1={20 + i * 7.5} y1="20" x2={20 + i * 7.5} y2="34" stroke="#b78a2a" strokeWidth="1.5" />)}
-        <circle cx="50" cy="20" r="5" fill="#f2cf72" />
+      <g className="kg-lid" style={{ transform: `translateY(${lidDown ? 0 : -46}px) rotate(${lidRot || 0}deg)`, transformOrigin: "50px 34px" }}>
+        <rect x="14" y="26" width="72" height="16" rx="5" fill="#d9a63c" stroke="#a87a1e" strokeWidth="2" />
+        {Array.from({ length: 9 }).map((_, i) => <line key={i} x1={20 + i * 7.5} y1="28" x2={20 + i * 7.5} y2="40" stroke="#b78a2a" strokeWidth="1.5" />)}
+        <circle cx="50" cy="28" r="5" fill="#f2cf72" />
       </g>
     </svg>
   );
