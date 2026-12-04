@@ -19,6 +19,12 @@ export const GB3_LAYOUT = [
   { tone: "rose", row: "front", cx: 92, cy: -20, cz: 70, s: 1, i: 2 },
 ];
 
+// real product cut-outs (background removed) for the current flavours
+const REAL_JARS: Record<string, string> = {
+  pandan: "/flavours/cut/pandan.webp", noir: "/flavours/cut/noir.webp",
+  calm: "/flavours/cut/calm.webp", rose: "/flavours/cut/rose.webp",
+};
+
 const GB3_FLOOR = 78; // must match --floorY in giftbox3d.css
 
 function gb3JarStyle({ cx, cy = 0, cz, s, i }: any) {
@@ -59,7 +65,12 @@ export function GiftBox3D({ caption = true, slots, fill }: { caption?: boolean, 
             return (
               <div className="gb3-jar" data-row={j.row} key={j.i} style={gb3JarStyle(j)}>
                 {slot
-                  ? <Jar tone={tone} size={0.54} style="classic" label={t.nameZh || ""} labelEn={(t.nameEn || "").toUpperCase()} />
+                  ? (REAL_JARS[tone]
+                    ? <span className="jar gb3-real" key={tone}>
+                        <img src={REAL_JARS[tone]} alt={`${t.nameEn || ""} jar`} draggable={false} />
+                        <i className="gb3-tag">{t.nameZh}<small>{(t.nameEn || "").toUpperCase()}</small></i>
+                      </span>
+                    : <Jar tone={tone} size={0.54} style="classic" label={t.nameZh || ""} labelEn={(t.nameEn || "").toUpperCase()} />)
                   : <span className="gb3-ghost" />}
               </div>
             );
