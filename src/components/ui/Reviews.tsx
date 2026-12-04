@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 
-type Review = { id: string; name: string; rating: number; body: string; createdAt: string };
+type Review = { id: string; name: string; rating: number; body: string; createdAt: string; via?: string };
 type Data = { count: number; avg: number; dist: number[]; reviews: Review[] };
 
 // one shared fetch per flavour, so the summary under the title and the section below agree
@@ -50,6 +50,11 @@ export function ProductReviews({ productId, flavour, flavourZh }: { productId: s
   const [open, setOpen] = useState(false);
   const [shown, setShown] = useState(6);
   const [sort, setSort] = useState<"new" | "high" | "low">("new");
+  const [prefill, setPrefill] = useState("");
+  useEffect(() => {
+    const o = new URLSearchParams(window.location.search).get("review");
+    if (o) { setPrefill(o); setOpen(true); setTimeout(() => document.getElementById("reviews")?.scrollIntoView({ behavior: "smooth" }), 400); }
+  }, []);
 
   const list = (data?.reviews || []).slice().sort((a, b) =>
     sort === "high" ? b.rating - a.rating : sort === "low" ? a.rating - b.rating : 0);
@@ -64,7 +69,7 @@ export function ProductReviews({ productId, flavour, flavourZh }: { productId: s
         <button type="button" className="rv-write" data-nofish="1" onClick={() => setOpen((o) => !o)}>{open ? "Close" : "✍️ Write a review"}</button>
       </div>
 
-      {open && <ReviewForm productId={productId} flavour={flavour} onDone={() => { reload(); }} />}
+      {open && <ReviewForm productId={productId} flavour={flavour} initialOrder={prefill} onDone={() => { reload(); }} />}
 
       {!data ? (
         <div className="rv-empty">Loading reviews…</div>
@@ -79,7 +84,7 @@ export function ProductReviews({ productId, flavour, flavourZh }: { productId: s
             <div className="rv-big">
               <b>{data.avg.toFixed(1)}</b>
               <Stars value={data.avg} size={22} />
-              <span>{data.count} verified review{data.count > 1 ? "s" : ""}</span>
+              <span>{data.count} review{data.count > 1 ? "s" : ""} from real customers</span>
             </div>
             <div className="rv-bars">
               {[5, 4, 3, 2, 1].map((n) => (
@@ -103,7 +108,7 @@ export function ProductReviews({ productId, flavour, flavourZh }: { productId: s
               <article key={r.id} className="rv-card">
                 <Stars value={r.rating} size={16} />
                 <p>{r.body}</p>
-                <footer><b>{r.name}</b> <span className="rv-verified">✓ Verified buyer</span> <span className="rv-date">{when(r.createdAt)}</span></footer>
+                <footer><b>{r.name}</b> {r.via === "whatsapp" ? <span className="rv-verified rv-wa">💬 Shared via WhatsApp</span> : <span className="rv-verified">✓ Verified buyer</span>} <span className="rv-date">{when(r.createdAt)}</span></footer>
               </article>
             ))}
           </div>
@@ -114,12 +119,12 @@ export function ProductReviews({ productId, flavour, flavourZh }: { productId: s
   );
 }
 
-function ReviewForm({ productId, flavour, onDone }: { productId: string; flavour: string; onDone: () => void }) {
+function ReviewForm({ productId, flavour, initialOrder = "", onDone }: { productId: string; flavour: string; initialOrder?: string; onDone: () => void }) {
   const [rating, setRating] = useState(0);
   const [hover, setHover] = useState(0);
   const [body, setBody] = useState("");
   const [name, setName] = useState("");
-  const [orderNum, setOrderNum] = useState("");
+  const [orderNum, setOrderNum] = useState(initialOrder);
   const [contact, setContact] = useState("");
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);

@@ -13,7 +13,7 @@ export async function GET(req: Request) {
     where: { productId: product, hidden: false },
     orderBy: { createdAt: "desc" },
     take: 200,
-    select: { id: true, name: true, rating: true, body: true, createdAt: true },
+    select: { id: true, name: true, rating: true, body: true, createdAt: true, orderNum: true },
   });
   const dist = [0, 0, 0, 0, 0];
   let sum = 0;
@@ -22,7 +22,8 @@ export async function GET(req: Request) {
     count: rows.length,
     avg: rows.length ? Math.round((sum / rows.length) * 10) / 10 : 0,
     dist,
-    reviews: rows.slice(0, 60),
+    // never send order numbers to the browser, only where the review came from
+    reviews: rows.slice(0, 60).map(({ orderNum, ...r }) => ({ ...r, via: orderNum.startsWith("WA-") ? "whatsapp" : "order" })),
   });
 }
 
@@ -67,7 +68,7 @@ export async function POST(req: Request) {
       data: { productId, orderNum: num, rating, body, name: publicName(name || cd.name) },
       select: { id: true, name: true, rating: true, body: true, createdAt: true },
     });
-    return NextResponse.json({ ok: true, review: r });
+    return NextResponse.json({ ok: true, review: { ...r, via: "order" } });
   } catch (e: any) {
     if (e?.code === "P2002") return NextResponse.json({ error: "You've already reviewed this flavour for this order. Thank you!" }, { status: 409 });
     throw e;

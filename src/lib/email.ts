@@ -97,6 +97,18 @@ export async function sendOrderEmail(order: any) {
 }
 
 // ---- when the admin marks an order "packed" (on its way) or "delivered" ----
+// Link to the first flavour in the order, with the review form opened and the order number filled in.
+function reviewLink(order: any) {
+  let pid = "";
+  try {
+    for (const it of JSON.parse(order.items || "[]")) {
+      pid = it.productId || (it.contents && it.contents[0] && it.contents[0].productId) || "";
+      if (pid) break;
+    }
+  } catch {}
+  return `${SITE()}/product/${encodeURIComponent(pid || "pandan")}?review=${encodeURIComponent(order.num)}#reviews`;
+}
+
 export async function sendStatusEmail(order: any, kind: "ship" | "done") {
   if (!mailProvider()) return false;
   const { c, lines, date, first } = await details(order);
@@ -117,10 +129,12 @@ export async function sendStatusEmail(order: any, kind: "ship" | "done") {
   const html = layout(`Delivered! Enjoy your JoyJar 💛`, `
     <p style="margin:0 0 6px;font-size:15px;line-height:1.6">Hi ${esc(first)}, your order <b>${esc(order.num)}</b> has been delivered. We hope it brings you a little joy.</p>
     ${box(`<b>How to enjoy</b><br>${STORAGE}`)}
+    <p style="margin:12px 0 6px;font-size:14px;line-height:1.6"><b>How did you like it?</b> A quick review helps other customers (and makes our day). Your order number is already filled in.</p>
+    ${button(reviewLink(order), "⭐ Leave a review")}
     <p style="margin:12px 0;font-size:14px;line-height:1.6">Loved it? Post about JoyJar or recommend us to a friend${order.memberId ? " and earn <b>5 points</b> for each mission" : ""}. If the lid button was already up when it arrived, please don't eat it: reply to this email and we'll sort it out.</p>
     ${order.memberId ? button(`${SITE()}/account#missions`, "Earn points with missions") : button(`${SITE()}/club`, "Join the JoyJar Club")}`,
     `Order ${order.num} delivered`);
-  const text = `Hi ${first}, your JoyJar order ${order.num} has been delivered. Enjoy!\n\n${STORAGE}\n\nIf the lid button was already up when it arrived, please don't eat it: reply to this email and we'll sort it out.`;
+  const text = `Hi ${first}, your JoyJar order ${order.num} has been delivered. Enjoy!\n\nHow did you like it? Leave a quick review: ${reviewLink(order)}\n\n${STORAGE}\n\nIf the lid button was already up when it arrived, please don't eat it: reply to this email and we'll sort it out.`;
   await sendMail({ to: c.email, bcc: reply, subject: `Delivered: your JoyJar order ${order.num}`, html, text, replyTo: reply });
   return true;
 }

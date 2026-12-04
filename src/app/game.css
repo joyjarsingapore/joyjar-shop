@@ -213,3 +213,11 @@
 .rv-adm p{margin:8px 0 10px;white-space:pre-line}
 .rv-adm-btns{display:flex;gap:8px}
 .rv-adm-del{background:#fff!important;color:#a3220a!important;border-color:#a3220a!important}
+.rv-wa{background:#d9efe2}
+.rv-adm-add{margin-bottom:16px;border-color:#2f4a34}
+.rv-adm-fields{display:grid;grid-template-columns:1.2fr .6fr 1.4fr;gap:10px}
+@media (max-width:640px){.rv-adm-fields{grid-template-columns:1fr}}
+.rv-adm-add label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600}
+.rv-adm-add input,.rv-adm-add select,.rv-adm-add textarea{font:inherit;padding:8px 10px;border:1.5px solid #d9cfbd;border-radius:10px}
+.rv-adm-body{margin:10px 0}
+.rv-adm-add .rv-adm-ok{flex-direction:row;align-items:center;gap:8px;margin-bottom:10px}
