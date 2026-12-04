@@ -146,3 +146,70 @@
 .kmode button.is-on{background:#c8340f;color:#fff;box-shadow:3px 3px 0 #1c130c}
 
 @media (prefers-reduced-motion:reduce){.kg *{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+
+/* ================= Reviews ================= */
+.rv{margin-top:56px;padding:28px clamp(18px,3vw,36px);background:#fff8ea;border:3px solid #1c130c;border-radius:28px;box-shadow:6px 6px 0 #1c130c}
+.rv-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.rv-kicker{margin:0 0 4px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#c8340f}
+.rv-title{margin:0;font-family:"Bagel Fat One",system-ui;font-weight:400;font-size:clamp(24px,3.4vw,36px);line-height:1.1;color:#1c130c}
+.rv-title em{font-style:normal;color:#0b4a29}
+.rv-title span{font-family:"ZCOOL QingKe HuangYou",sans-serif;font-size:.75em}
+.rv-write,.rv-submit,.rv-more{font:inherit;font-weight:800;font-size:15px;padding:11px 18px;border-radius:99px;border:2.5px solid #1c130c;background:#f5b21b;color:#1c130c;box-shadow:3px 3px 0 #1c130c;cursor:pointer;transition:transform .15s}
+.rv-write:hover,.rv-submit:hover,.rv-more:hover{transform:translate(-1px,-1px)}
+.rv-submit{background:#c8340f;color:#fff;width:100%}
+.rv-submit:disabled{opacity:.6}
+.rv-more{display:block;margin:18px auto 0;background:#fff}
+
+.rv-stars{display:inline-flex;gap:1px;line-height:1;vertical-align:-2px}
+.rv-star{position:relative;color:#e4d6bc}
+.rv-star>span{position:absolute;left:0;top:0;overflow:hidden;color:#f5b21b;white-space:nowrap}
+.rv-summary{display:inline-flex;align-items:center;gap:6px;margin:6px 0 10px;font-size:14px;color:#1c130c;text-decoration:none;font-weight:600;min-height:20px}
+.rv-summary:hover{text-decoration:underline}
+
+.rv-empty{display:flex;flex-direction:column;gap:4px;padding:22px;border:2px dashed #c9b48f;border-radius:18px;text-align:center;color:#5a4c3a}
+.rv-empty b{color:#1c130c;font-size:17px}
+.rv-sumbox{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;padding:18px;background:#fff;border:2px solid #1c130c;border-radius:20px}
+@media (max-width:560px){.rv-sumbox{grid-template-columns:1fr}}
+.rv-big{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:130px}
+.rv-big>b{font-family:"Bagel Fat One",system-ui;font-weight:400;font-size:52px;line-height:1;color:#1c130c}
+.rv-big>span{font-size:13px;color:#5a4c3a}
+.rv-bars{display:flex;flex-direction:column;gap:6px}
+.rv-bar{display:grid;grid-template-columns:32px 1fr 28px;align-items:center;gap:8px;font-size:13px;font-weight:700}
+.rv-bar i{height:10px;border-radius:99px;background:#efe3c8;overflow:hidden}
+.rv-bar i b{display:block;height:100%;background:#f5b21b;border-radius:99px}
+.rv-bar em{font-style:normal;color:#5a4c3a;text-align:right}
+
+.rv-sort{display:flex;gap:6px;margin:18px 0 12px}
+.rv-sort button{font:inherit;font-size:13px;font-weight:700;padding:6px 12px;border-radius:99px;border:2px solid #1c130c;background:#fff;cursor:pointer}
+.rv-sort button.is-on{background:#0b4a29;color:#fff}
+.rv-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.rv-card{padding:16px;background:#fff;border:2px solid #1c130c;border-radius:18px;box-shadow:3px 3px 0 #1c130c;display:flex;flex-direction:column;gap:8px}
+.rv-card p{margin:0;font-size:15px;line-height:1.5;color:#1c130c;white-space:pre-line}
+.rv-card footer{margin-top:auto;font-size:13px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.rv-verified{background:#a9c46c;color:#0b4a29;font-weight:800;font-size:11px;padding:2px 8px;border-radius:99px}
+.rv-date{color:#8a7a62;margin-left:auto}
+
+.rv-form{display:flex;flex-direction:column;gap:12px;padding:18px;margin-bottom:20px;background:#fff;border:2px solid #1c130c;border-radius:20px;animation:kgIn .3s ease-out}
+.rv-form-note{margin:0;font-size:13px;color:#5a4c3a}
+.rv-form label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:700;color:#1c130c}
+.rv-form input,.rv-form textarea{font:inherit;font-size:16px;font-weight:400;padding:10px 12px;border:2px solid #1c130c;border-radius:12px;background:#fffdf7;resize:vertical}
+.rv-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:560px){.rv-row{grid-template-columns:1fr}}
+.rv-pick{display:flex;align-items:center;gap:2px}
+.rv-pick button{font-size:34px;line-height:1;background:none;border:0;padding:0 2px;color:#e4d6bc;cursor:pointer;transition:transform .12s,color .12s}
+.rv-pick button.is-on{color:#f5b21b;transform:scale(1.1)}
+.rv-pick span{margin-left:10px;font-weight:800;font-size:14px}
+.rv-msg{margin:0;padding:10px 12px;border-radius:12px;font-weight:700;font-size:14px}
+.rv-msg.is-ok{background:#e4f0cf;color:#0b4a29}
+.rv-msg.is-err{background:#fde4dc;color:#8a1f05}
+
+/* admin */
+.rv-adm-list{display:flex;flex-direction:column;gap:12px}
+.rv-adm{padding:14px 16px;background:#fff;border:1.5px solid #d9cfbd;border-radius:14px}
+.rv-adm.is-hidden{opacity:.55;background:#f4efe6}
+.rv-adm-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.rv-adm-top b{color:#f5b21b;letter-spacing:1px}.rv-adm-top b span{color:#e4d6bc}
+.rv-adm-top em{font-style:normal;font-size:12px;font-weight:700;background:#ddd;padding:2px 8px;border-radius:99px}
+.rv-adm p{margin:8px 0 10px;white-space:pre-line}
+.rv-adm-btns{display:flex;gap:8px}
+.rv-adm-del{background:#fff!important;color:#a3220a!important;border-color:#a3220a!important}

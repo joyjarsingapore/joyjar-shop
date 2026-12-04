@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { ProductReviews, ReviewSummary } from "@/components/ui/Reviews";
 import { photoUrl } from "@/components/ui/ProductPhoto";
 
 // Close-up jar photos per flavour (cropped from the official product shots)
@@ -123,6 +124,7 @@ export function ProductClient({ initialProduct, initialBundle, products, bundles
               <React.Fragment>
                 <h1 className="pdp-name">{live.name}</h1>
                 <p className="pdp-zh">{live.nameZh}</p>
+                <ReviewSummary productId={live.id} />
                 <p className="pdp-blurb">{live.blurb}<br /><span className="pdp-blurb-zh">{live.blurbZh}</span></p>
               </React.Fragment> :
               <React.Fragment>
@@ -248,6 +250,7 @@ export function ProductClient({ initialProduct, initialBundle, products, bundles
             }
           </div>
         </div>
+        {packMode === "single" && <ProductReviews productId={live.id} flavour={live.flavorEn} flavourZh={live.flavorZh} />}
       </div>
       <Footer />
     </div>

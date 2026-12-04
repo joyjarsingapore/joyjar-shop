@@ -154,3 +154,20 @@ model Setting {
   value     String
   updatedAt DateTime @updatedAt
 }
+
+// Customer reviews. Only someone with a paid order that included the flavour can post one
+// (checked against the order number + email/phone). The table is also created on first use
+// by src/lib/reviews.ts, so no manual migration is needed.
+model Review {
+  id        String   @id @default(cuid())
+  productId String
+  name      String
+  rating    Int
+  body      String
+  orderNum  String
+  hidden    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@unique([orderNum, productId])
+  @@index([productId, hidden])
+}
