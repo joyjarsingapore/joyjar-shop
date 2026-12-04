@@ -161,3 +161,14 @@
 .fun .fun-dot-sticker{ background:var(--yolk); }
 .fun .hero-title{ color:var(--pandan-deep); }
 .fun .hero-title .fun-blob{ color:var(--pandan-deep); }
+
+/* Kitchen step panel: roomy cream card on the yolk band */
+.fun .journey .jstep{ background:#fdf6e6; padding:28px 32px 30px; border-radius:24px; box-shadow:6px 6px 0 var(--ink-hard); }
+.fun .journey .jstep-num{ color:var(--chili); font-weight:700; }
+.fun .journey .jstep-title{ margin-top:12px; line-height:1.1; }
+.fun .journey .jstep-time{ margin-top:16px; border-color:var(--ink-hard); color:var(--ink-hard); font-weight:700; }
+.fun .journey .jstep-text{ margin-top:20px; line-height:1.65; max-width:46ch; }
+.fun .journey .jstep-zh{ margin-top:14px; line-height:1.8; color:#5b4a3a; }
+.fun .journey .jcontrols{ margin-top:24px; }
+.fun .journey .jbtn{ border:2px solid var(--ink-hard); background:#fdf6e6; box-shadow:3px 3px 0 var(--ink-hard); font-weight:700; }
+@media (max-width:880px){ .fun .journey .jstep{ padding:22px 20px 24px; } }
