@@ -496,7 +496,7 @@ animation-delay:calc(.2s + var(--i) * .1s), calc(1s + var(--i) * .1s); }
 
 }
 /* real product photos (cut-outs) in the box */
-.gb3-real{ position:relative; display:block; width:96px; }
+.gb3-real{ position:relative; display:block; width:104px; transform:translateY(-14px); }
 .gb3-real img{ display:block; width:100%; height:auto; user-select:none; -webkit-user-drag:none; }
 .gb3-tag{ position:absolute; left:50%; bottom:6px; transform:translateX(-50%); font-style:normal; white-space:nowrap;
   background:rgba(255,250,240,.92); color:#3a2a1a; border-radius:6px; padding:1px 6px 2px; font-size:10px; font-weight:700; line-height:1.15; text-align:center;
