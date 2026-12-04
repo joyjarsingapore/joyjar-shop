@@ -172,3 +172,7 @@
 .fun .journey .jcontrols{ margin-top:24px; }
 .fun .journey .jbtn{ border:2px solid var(--ink-hard); background:#fdf6e6; box-shadow:3px 3px 0 var(--ink-hard); font-weight:700; }
 @media (max-width:880px){ .fun .journey .jstep{ padding:22px 20px 24px; } }
+
+/* Flavour cards: full-bleed 4:5 product photos */
+.fun .flav-jar{ padding:0; }
+.fun .flav-jar .product-photo{ aspect-ratio:4/5; max-height:none; width:100%; border-radius:0; }
