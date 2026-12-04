@@ -8,7 +8,7 @@ import { photoUrl } from "@/components/ui/ProductPhoto";
 const JAR_PHOTOS: Record<string, string> = {
   pandan: "/flavours/pandan-jar.jpg",
   noir: "/flavours/noir-jar.jpg",
-  calm: "/flavours/calm-jar.jpg",
+  calm: "/flavours/calm-jar-v2.jpg",
   rose: "/flavours/rose-jar.jpg",
 };
 import { useRouter } from "next/navigation";
