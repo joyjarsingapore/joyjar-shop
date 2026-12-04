@@ -5,10 +5,10 @@ export const photoUrl = (p: { id: string; imageVer?: number }) => `/api/product-
 
 // Official flavour photos (in /public/flavours), used everywhere a flavour is shown.
 const FLAVOUR_PHOTOS: Record<string, string> = {
-  pandan: "/flavours/pandan.jpg",
-  noir: "/flavours/noir.jpg",
-  calm: "/flavours/calm.jpg",
-  rose: "/flavours/rose.jpg",
+  pandan: "/flavours/pandan-v2.jpg",
+  noir: "/flavours/noir-v2.jpg",
+  calm: "/flavours/calm-v2.jpg",
+  rose: "/flavours/rose-v2.jpg",
 };
 
 // The official flavour photo, else a photo uploaded in the admin, otherwise the illustrated jar.
