@@ -12,6 +12,8 @@ import { PROCESS } from "@/lib/constants";
 
 const THREE_SRC = "https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js";
 const ORBIT_SRC = "https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js";
+const ROOM_SRC = "https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/environments/RoomEnvironment.js";
+const RBOX_SRC = "https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/geometries/RoundedBoxGeometry.js";
 
 function loadScript(src: string): Promise<void> {
   return new Promise((resolve, reject) => {
@@ -83,6 +85,8 @@ export function KitchenWorld({ active, onPick, onFail }: {
       try {
         await loadScript(THREE_SRC);
         await loadScript(ORBIT_SRC);
+        // nice-to-haves: nicer reflections + rounded edges (scene still works without them)
+        await Promise.all([loadScript(ROOM_SRC).catch(() => {}), loadScript(RBOX_SRC).catch(() => {})]);
       } catch {
         if (!disposed) onFail();
         return;
@@ -175,11 +179,17 @@ function buildScene(THREE: any, host: HTMLDivElement, apiRef: React.MutableRefOb
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.outputEncoding = THREE.sRGBEncoding;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
+  renderer.toneMappingExposure = 1.0;
+  renderer.physicallyCorrectLights = false;
   host.appendChild(renderer.domElement);
   renderer.domElement.style.display = "block";
 
   const scene = new THREE.Scene();
+  if (THREE.RoomEnvironment) {
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(new THREE.RoomEnvironment(), 0.04).texture;
+    pmrem.dispose();
+  }
   scene.background = new THREE.Color(0xf3e6cc);
   scene.fog = new THREE.Fog(0xf3e6cc, 18, 34);
 
@@ -204,11 +214,12 @@ function buildScene(THREE: any, host: HTMLDivElement, apiRef: React.MutableRefOb
   controls.enabled = false;
 
   /* ---------- lights ---------- */
-  scene.add(new THREE.HemisphereLight(0xfff4dc, 0x8a6a4a, 0.75));
+  scene.add(new THREE.HemisphereLight(0xfff4dc, 0x8a6a4a, THREE.RoomEnvironment ? 0.35 : 0.75));
   const sun = new THREE.DirectionalLight(0xffe2b0, 1.15);
   sun.position.set(-5, 9, 6);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(1024, 1024);
+  sun.shadow.mapSize.set(2048, 2048);
+  sun.shadow.radius = 4;
   sun.shadow.camera.left = -10; sun.shadow.camera.right = 10;
   sun.shadow.camera.top = 8; sun.shadow.camera.bottom = -6;
   sun.shadow.bias = -0.0005;
@@ -218,6 +229,8 @@ function buildScene(THREE: any, host: HTMLDivElement, apiRef: React.MutableRefOb
   scene.add(warm);
 
   const mat = (color: number, extra: any = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.7, metalness: 0, ...extra });
+  const RB = THREE.RoundedBoxGeometry;
+  const rbox = (w: number, h: number, d: number, r = 0.06) => (RB ? new RB(w, h, d, 4, Math.min(r, w / 2, h / 2, d / 2)) : new THREE.BoxGeometry(w, h, d));
   const add = (geo: any, m: any, x: number, y: number, z: number, parent: any = scene) => {
     const mesh = new THREE.Mesh(geo, m);
     mesh.position.set(x, y, z);
@@ -277,12 +290,30 @@ function buildScene(THREE: any, host: HTMLDivElement, apiRef: React.MutableRefOb
   // shelf with jars on the wall
   add(new THREE.BoxGeometry(3.4, 0.1, 0.5), mat(C.woodDark), 3.2, 3.9, -2.75);
 
+  // pendant lamps over the counter
+  [-3.2, 0.4, 4.0].forEach((x) => {
+    add(new THREE.CylinderGeometry(0.012, 0.012, 1.6, 6), mat(C.ink), x, 5.7, -1.7);
+    const shade = add(new THREE.ConeGeometry(0.42, 0.42, 32, 1, true), mat(C.yolk, { roughness: 0.4, side: THREE.DoubleSide }), x, 4.75, -1.7);
+    shade.castShadow = false;
+    const bulb = add(new THREE.SphereGeometry(0.1, 16, 12), new THREE.MeshBasicMaterial({ color: 0xfff1c9 }), x, 4.58, -1.7);
+    bulb.castShadow = false;
+    const pl = new THREE.PointLight(0xffd59a, 0.35, 5);
+    pl.position.set(x, 4.4, -1.7);
+    scene.add(pl);
+  });
+  // potted plant in the corner
+  add(new THREE.CylinderGeometry(0.38, 0.3, 0.7, 28), mat(C.tile, { roughness: 0.8 }), -7.6, 0.35, -2.0);
+  for (let i = 0; i < 9; i++) {
+    const lf = add(new THREE.SphereGeometry(0.32, 14, 10).scale(0.45, 1.3, 0.12), mat(i % 2 ? 0x3f7a4c : 0x2f6a3e, { roughness: 0.6 }), -7.6 + Math.cos(i * 0.7) * 0.22, 1.05 + (i % 3) * 0.18, -2.0 + Math.sin(i * 0.7) * 0.22);
+    lf.rotation.set(Math.sin(i) * 0.6, i * 0.7, Math.cos(i) * 0.5);
+  }
+
   /* ---------- counter ---------- */
   const TOP = 1.0;
-  add(new THREE.BoxGeometry(13.2, 0.95, 1.5), mat(C.pandan, { roughness: 0.55 }), -0.4, 0.475, -2.1);
-  add(new THREE.BoxGeometry(13.4, 0.1, 1.65), mat(C.milk2, { roughness: 0.4 }), -0.4, TOP - 0.02, -2.08);
+  add(rbox(13.2, 0.95, 1.5, 0.05), mat(C.pandan, { roughness: 0.45 }), -0.4, 0.475, -2.1);
+  add(rbox(13.4, 0.1, 1.65, 0.04), mat(0xf4ece0, { roughness: 0.22, metalness: 0.02 }), -0.4, TOP - 0.02, -2.08);
   for (let i = 0; i < 7; i++) {
-    add(new THREE.BoxGeometry(1.7, 0.75, 0.04), mat(C.pandanLight, { roughness: 0.5 }), -6.2 + i * 1.93, 0.5, -1.33);
+    add(rbox(1.7, 0.75, 0.05, 0.02), mat(C.pandanLight, { roughness: 0.4 }), -6.2 + i * 1.93, 0.5, -1.33);
     add(new THREE.BoxGeometry(0.5, 0.06, 0.06), mat(C.gold, { metalness: 0.7, roughness: 0.3 }), -6.2 + i * 1.93, 0.78, -1.29);
   }
 
@@ -362,7 +393,7 @@ function buildScene(THREE: any, host: HTMLDivElement, apiRef: React.MutableRefOb
   const makeJar = (x: number, z: number, filling: number, flower: string) => {
     const jar = new THREE.Group();
     jar.position.set(x, TOP + 0.06, z);
-    const body = add(new THREE.CylinderGeometry(0.22, 0.22, 0.34, 28), new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: 0.55, roughness: 0.08 }), 0, 0.17, 0, jar);
+    const body = add(new THREE.CylinderGeometry(0.22, 0.22, 0.34, 40), new THREE.MeshPhysicalMaterial({ color: 0xffffff, transparent: true, opacity: 0.45, roughness: 0.04, clearcoat: 1, clearcoatRoughness: 0.05 }), 0, 0.17, 0, jar);
     body.castShadow = true;
     add(new THREE.CylinderGeometry(0.2, 0.2, 0.26, 28), mat(filling, { roughness: 0.5 }), 0, 0.14, 0, jar);
     const cap = new THREE.Group(); cap.position.y = 0.35; jar.add(cap);
@@ -404,23 +435,40 @@ function buildScene(THREE: any, host: HTMLDivElement, apiRef: React.MutableRefOb
   /* ---------- 7 · Fridge with opening door ---------- */
   const fx = STATION_X[6];
   const fridge = new THREE.Group(); scene.add(fridge);
-  add(new THREE.BoxGeometry(1.6, 3.4, 1.4), mat(0xe9e4da, { roughness: 0.35 }), fx, 1.7, -2.1, fridge);
-  add(new THREE.BoxGeometry(1.4, 3.2, 1.2), mat(0xf6f8f7, { roughness: 0.4, side: THREE.BackSide }), fx, 1.7, -2.05, fridge);
-  const shelfM = new THREE.MeshStandardMaterial({ color: 0xdbeef0, transparent: true, opacity: 0.6, roughness: 0.1 });
-  [0.9, 1.7, 2.5].forEach((y) => add(new THREE.BoxGeometry(1.36, 0.03, 1.1), shelfM, fx, y, -2.05, fridge));
-  const glow = new THREE.PointLight(0xdff3ff, 0, 3);
-  glow.position.set(fx, 2.2, -1.6);
+  // open-front cabinet: back, sides, top, bottom (so the inside is really visible)
+  const shellM = mat(0xece7dd, { roughness: 0.28, metalness: 0.05 });
+  const innerM = mat(0xf7fbfa, { roughness: 0.35 });
+  const FW = 1.6, FH = 3.4, FD = 1.3, FZ = -2.1;
+  add(new THREE.BoxGeometry(FW, FH, 0.08), shellM, fx, FH / 2, FZ - FD / 2 + 0.04, fridge);          // back
+  add(new THREE.BoxGeometry(0.08, FH, FD), shellM, fx - FW / 2 + 0.04, FH / 2, FZ, fridge);          // left
+  add(new THREE.BoxGeometry(0.08, FH, FD), shellM, fx + FW / 2 - 0.04, FH / 2, FZ, fridge);          // right
+  add(new THREE.BoxGeometry(FW, 0.1, FD), shellM, fx, FH - 0.05, FZ, fridge);                        // top
+  add(new THREE.BoxGeometry(FW, 0.25, FD), shellM, fx, 0.125, FZ, fridge);                           // bottom
+  add(new THREE.PlaneGeometry(FW - 0.16, FH - 0.36), innerM, fx, FH / 2 + 0.06, FZ - FD / 2 + 0.085, fridge); // white liner
+  const shelfM = new THREE.MeshPhysicalMaterial({ color: 0xe6f4f5, transparent: true, opacity: 0.55, roughness: 0.05, clearcoat: 1 });
+  const SHELVES = [0.85, 1.6, 2.35];
+  SHELVES.forEach((y) => add(new THREE.BoxGeometry(FW - 0.16, 0.03, FD - 0.12), shelfM, fx, y, FZ + 0.02, fridge));
+  const glow = new THREE.PointLight(0xe8f6ff, 0, 3.2);
+  glow.position.set(fx, 2.9, FZ + 0.2);
   scene.add(glow);
-  // a few chilled jars inside
-  [[-0.35, 0.95], [0.05, 0.95], [0.4, 0.95], [-0.2, 1.75], [0.25, 1.75]].forEach(([dx, y]) => {
-    const j = new THREE.Group(); j.position.set(fx + dx, y, -2.05);
-    add(new THREE.CylinderGeometry(0.16, 0.16, 0.26, 20), mat(0xdcebc4), 0, 0.13, 0, j);
-    add(new THREE.CylinderGeometry(0.17, 0.17, 0.05, 20), mat(C.gold, { metalness: 0.7, roughness: 0.3 }), 0, 0.28, 0, j);
-    fridge.add(j);
+  // fully stocked: JoyJar jars on every shelf + milk and lemons
+  const fillCols = [0xcfe5bd, 0xd8cde3, 0xe3eac4, 0xf8cdd8];
+  SHELVES.forEach((y, row) => {
+    for (let k = 0; k < 4; k++) {
+      const j = new THREE.Group(); j.position.set(fx - 0.5 + k * 0.33, y + 0.015, FZ + (k % 2 ? 0.12 : -0.12));
+      add(new THREE.CylinderGeometry(0.13, 0.13, 0.24, 24), new THREE.MeshPhysicalMaterial({ color: 0xffffff, transparent: true, opacity: 0.5, roughness: 0.05, clearcoat: 1 }), 0, 0.12, 0, j);
+      add(new THREE.CylinderGeometry(0.118, 0.118, 0.19, 24), mat(fillCols[(k + row) % 4], { roughness: 0.45 }), 0, 0.1, 0, j);
+      add(new THREE.CylinderGeometry(0.14, 0.14, 0.05, 24), mat(C.gold, { metalness: 0.8, roughness: 0.25 }), 0, 0.265, 0, j);
+      fridge.add(j);
+    }
   });
+  add(new THREE.CylinderGeometry(0.11, 0.12, 0.5, 20), mat(0xffffff, { roughness: 0.25 }), fx + 0.52, 0.25 + 0.25, FZ + 0.25, fridge);
+  add(new THREE.CylinderGeometry(0.06, 0.06, 0.1, 16), mat(C.pandan), fx + 0.52, 0.8, FZ + 0.25, fridge);
+  for (let k = 0; k < 3; k++) add(new THREE.SphereGeometry(0.1, 16, 12).scale(1.25, 1, 1), mat(C.yolk, { roughness: 0.5 }), fx - 0.45 + k * 0.22, 0.36, FZ + 0.2, fridge);
   const door = new THREE.Group();
-  door.position.set(fx + 0.8, 1.7, -1.38); // hinge on the right edge
-  const doorMesh = add(new THREE.BoxGeometry(1.6, 3.4, 0.1), mat(0xf1ece2, { roughness: 0.3 }), -0.8, 0, 0, door);
+  door.position.set(fx + 0.8, 1.7, FZ + FD / 2 + 0.06); // hinge on the right edge
+  const doorMesh = add(rbox(1.6, 3.4, 0.1, 0.04), mat(0xf1ece2, { roughness: 0.25, metalness: 0.05 }), -0.8, 0, 0, door);
+  add(new THREE.PlaneGeometry(1.4, 3.1), mat(0xf7fbfa, { roughness: 0.4 }), -0.8, 0, -0.051, door).rotation.y = Math.PI;
   add(new THREE.BoxGeometry(0.06, 1.1, 0.08), mat(C.gold, { metalness: 0.75, roughness: 0.3 }), -1.45, 0.3, 0.09, door);
   add(new THREE.CircleGeometry(0.28, 24), mat(C.chili), -0.8, 0.8, 0.06, door);
   scene.add(door);
