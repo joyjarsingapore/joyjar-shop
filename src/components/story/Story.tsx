@@ -8,6 +8,7 @@ import { Label, Btn } from "@/components/ui/components";
 import { Jar } from "@/components/ui/Jars";
 import { PROCESS, SLOGANS, FAQ } from "@/lib/constants";
 import { SCENES } from "./Scenes";
+import { KitchenWorld } from "./KitchenWorld";
 import { MemberCard } from "@/components/club/MemberCard";
 import { DEFAULT_CARD } from "@/lib/club";
 
@@ -74,6 +75,7 @@ export function Journey() {
   const [playing, setPlaying] = useState(true);
   const [inView, setInView] = useState(false);
   const [cycle, setCycle] = useState(0); // restarts the progress timer
+  const [worldFailed, setWorldFailed] = useState(false);
   const ref = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
@@ -104,7 +106,7 @@ export function Journey() {
 
         <div className="journey-grid">
           <div className="journey-stage">
-            <Kitchen3D active={active} onPick={go} />
+            {worldFailed ? <Kitchen3D active={active} onPick={go} /> : <KitchenWorld active={active} onPick={go} onFail={() => setWorldFailed(true)} />}
             <div className="stage-card stage-card-mini">
               <span className="stage-step">{String(active + 1).padStart(2, "0")} / {String(PROCESS.length).padStart(2, "0")}</span>
               <span className="stage-time">{s.time}</span>
