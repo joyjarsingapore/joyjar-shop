@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { CONTACT } from "@/lib/constants";
 import { ProductPhoto } from "@/components/ui/ProductPhoto";
 import Link from "next/link";
@@ -9,6 +9,7 @@ import { Jar } from "@/components/ui/Jars";
 import { PROCESS, SLOGANS, FAQ } from "@/lib/constants";
 import { SCENES } from "./Scenes";
 import { KitchenWorld } from "./KitchenWorld";
+import { KitchenGame } from "./KitchenGame";
 import { MemberCard } from "@/components/club/MemberCard";
 import { DEFAULT_CARD } from "@/lib/club";
 
@@ -72,10 +73,12 @@ const STEP_MS = 1500;
 
 export function Journey() {
   const [active, setActive] = useState(0);
-  const [playing, setPlaying] = useState(true);
+  const [playing, setPlaying] = useState(false);
   const [inView, setInView] = useState(false);
   const [cycle, setCycle] = useState(0); // restarts the progress timer
   const [worldFailed, setWorldFailed] = useState(false);
+  const [mode, setMode] = useState<"game" | "look">("game");
+  const onGameStep = useCallback((i: number) => { setActive(i); setPlaying(false); }, []);
   const ref = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
@@ -106,6 +109,11 @@ export function Journey() {
 
         <div className="journey-grid">
           <div className="journey-stage">
+            <div className="kmode" role="tablist" aria-label="Kitchen mode">
+              <button type="button" role="tab" aria-selected={mode === "game"} className={mode === "game" ? "is-on" : ""} onClick={() => { setMode("game"); setPlaying(false); }}>🎮 Make your own jar</button>
+              <button type="button" role="tab" aria-selected={mode === "look"} className={mode === "look" ? "is-on" : ""} onClick={() => setMode("look")}>👀 Look around the kitchen</button>
+            </div>
+            {mode === "game" ? <KitchenGame onStep={onGameStep} /> : <>
             {worldFailed ? <Kitchen3D active={active} onPick={go} /> : <KitchenWorld active={active} onPick={go} onFail={() => setWorldFailed(true)} />}
             <div className="stage-card stage-card-mini">
               <span className="stage-step">{String(active + 1).padStart(2, "0")} / {String(PROCESS.length).padStart(2, "0")}</span>
@@ -122,6 +130,7 @@ export function Journey() {
                 </button>
               ))}
             </div>
+            </>}
           </div>
 
           <div className="jpanel" aria-live="polite">
