@@ -361,7 +361,7 @@ export function KitchenGame({ onStep }: { onStep?: (i: number) => void }) {
 
   const fx = useCallback((kind: string, x: number, y: number, n = 6) => {
     const now = Date.now() + Math.random();
-    const add = Array.from({ length: n }).map((_, i) => ({ id: now + i / 100, kind, x: x + (kind === "steam" || kind === "bubble" ? 0 : (Math.random() - 0.5) * 18), y: y + (Math.random() - 0.5) * 8, d: Math.random() }));
+    const add: Fx[] = Array.from({ length: n }).map((_, i) => ({ id: now + i / 100, kind, x: x + (kind === "steam" || kind === "bubble" ? 0 : (Math.random() - 0.5) * 18), y: y + (Math.random() - 0.5) * 8, d: Math.random() }));
     setFxs((p) => [...p.slice(-60), ...add]);
     setTimeout(() => setFxs((p) => p.filter((f) => !add.includes(f))), 1800);
   }, []);
